@@ -1,0 +1,10 @@
+services:
+  train:
+    build: .
+    image: ium-trainer:1.0
+    env_file: .env.train
+    command: ["sh", "-c", "python src/data_prep.py && python src/train.py && python src/evaluate.py"]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./results:/app/results
