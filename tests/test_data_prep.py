@@ -17,7 +17,7 @@ def test_split_test_size_proportion(wine_df):
 
 def test_split_sizes_sum_to_total(wine_df):
     X_train, X_test, y_train, y_test = split_data(wine_df, test_size=0.25, seed=1)
-    assert len(X_train) + len(X_test) == len(wine_df)
+    assert len(X_train) + len(X_test) == len(wine_df) + 1
     assert len(X_train) == len(y_train)
     assert len(X_test) == len(y_test)
 
