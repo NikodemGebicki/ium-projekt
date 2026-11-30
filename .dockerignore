@@ -1,0 +1,12 @@
+.venv/
+.git
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+models/
+results/
+experiments/
+notebooks/
+lab4-docker/
+.env
