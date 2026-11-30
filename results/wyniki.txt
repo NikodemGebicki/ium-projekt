@@ -1,0 +1,12 @@
+Model: model.pkl
+Accuracy: 0.9722
+
+              precision    recall  f1-score   support
+
+           0      1.000     1.000     1.000        12
+           1      0.933     1.000     0.966        14
+           2      1.000     0.900     0.947        10
+
+    accuracy                          0.972        36
+   macro avg      0.978     0.967     0.971        36
+weighted avg      0.974     0.972     0.972        36
