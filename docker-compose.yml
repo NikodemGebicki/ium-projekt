@@ -3,8 +3,24 @@ services:
     build: .
     image: ium-trainer:1.0
     env_file: .env.train
-    command: ["sh", "-c", "python src/data_prep.py && python src/train.py && python src/evaluate.py"]
+    command: ["sh", "-c", "python src/data_prep.py && python src/train.py && python src/evaluate.py && python -m http.server 5000 --directory results"]
     volumes:
       - ./data:/app/data
       - ./models:/app/models
       - ./results:/app/results
+    mem_limit: 512m
+    cpus: 1.0
+
+  visualize:
+    build: ./visualize
+    image: ium-visualize:1.0
+    depends_on:
+      - train
+    environment:
+      - TRAIN_URL=http://train:5000/wyniki.txt
+      - RESULTS_DIR=/srv/results
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./results:/srv/results:ro
